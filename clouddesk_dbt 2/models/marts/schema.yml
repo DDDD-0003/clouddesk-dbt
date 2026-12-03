@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: dim_account
+    description: "Account dimension: account attributes plus current plan, active subscriptions, MRR and user counts."
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+  - name: dim_date
+    description: "Date dimension covering the full range of account signup and ticket dates."
+    columns:
+      - name: date_day
+        tests: [not_null, unique]
+  - name: fct_tickets
+    description: "Ticket fact table. Grain: one row per ticket. Measures: resolution_hours, is_closed, ticket_count."
+    columns:
+      - name: ticket_id
+        tests: [not_null, unique]
+      - name: account_id
+        tests:
+          - not_null
+          # [relationships] Ensures every ticket links to dim_account so slicing by industry / region / current_plan stays intact.
+          #   Note: the upstream inner join already filters orphan tickets; the test that catches the source problem is on stg_tickets.
+          - relationships:
+              to: ref('dim_account')
+              field: account_id
+      - name: opened_date
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
