@@ -1,3 +1,17 @@
+# MetroEats Star Schema — Final Project Milestone 3
+
+The MetroEats models are in these folders:
+
+- `models/metroeats/staging/` — 5 staging models, one per source table
+- `models/metroeats/intermediate/` — 2 intermediate models
+- `models/metroeats/marts/` — 5 dimensions and 2 fact tables, plus `marts.yml` with tests
+- `snapshots/metroeats/` — SCD Type 2 snapshot for restaurants
+- `tests/metroeats/` — 3 custom SQL tests
+
+The other folders belong to an earlier mini project that shares this dbt project.
+
+---
+
 # CloudDesk dbt Project — ALY6600 Mini-Project 2
 
 CloudDesk is a B2B SaaS company: accounts hold subscriptions and users, and raise support tickets.
