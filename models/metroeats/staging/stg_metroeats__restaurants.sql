@@ -12,7 +12,10 @@ renamed as (
     select
         cast(restaurant_id as int64)              as restaurant_id,
         trim(restaurant_name)                     as restaurant_name,   -- removes the trailing space on row 41
-        initcap(trim(cuisine))                    as cuisine,           -- "sushi" becomes "Sushi"
+        case
+            when upper(trim(cuisine)) = 'BBQ' then 'BBQ'   -- initcap would turn it into "Bbq"
+            else initcap(trim(cuisine))                     -- "sushi" becomes "Sushi"
+        end                                       as cuisine,
         lpad(cast(zip as string), 5, '0')         as zip,
         trim(city)                                as city,
         upper(trim(state))                        as state,
