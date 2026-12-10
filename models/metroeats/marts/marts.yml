@@ -1,0 +1,82 @@
+models:
+  - name: dim_customer
+    columns:
+      - name: customer_key
+        description: >
+          Surrogate key for dim_customer. Must be unique: if a customer appeared twice,
+          every one of their order lines in fct_order_lines would join twice, and
+          revenue by city or loyalty tier would be overstated.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_restaurant
+    columns:
+      - name: restaurant_key
+        description: >
+          Surrogate key for each restaurant version. Must be unique: a duplicate version
+          would double the revenue and commission of every order joined to it.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_product
+    columns:
+      - name: product_key
+        description: >
+          Surrogate key for dim_product. A duplicate would double units sold by category,
+          the main measure in my Milestone 2 Question 2.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    columns:
+      - name: order_id
+        description: >
+          One row per order. If an order appeared twice, its tip would be counted twice,
+          which is the same overstatement I found when summing tip on the flat table.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_status
+        description: >
+          Must be Delivered or Cancelled. The source had five spellings of these two values.
+          If a new variant slipped through, revenue queries that filter on 'Delivered'
+          would silently drop those orders.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Delivered', 'Cancelled']
+
+  - name: fct_order_lines
+    columns:
+      - name: restaurant_key
+        description: >
+          Must match a row in dim_restaurant. This join uses the Type 2 date range,
+          so a gap between versions would leave orders with no restaurant and
+          drop them from every revenue and commission total.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_restaurant')
+                field: restaurant_key
+      - name: product_key
+        description: >
+          Must match a row in dim_product. An unmatched item would disappear from
+          units-by-category results.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: payment_method
+        description: >
+          Must be one of three standardized values. The raw column had five spellings,
+          and on raw data Card looked like the least-used method when it was really second.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Card', 'PayPal', 'Apple Pay']

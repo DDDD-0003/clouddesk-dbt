@@ -15,3 +15,15 @@ models:
       +materialized: view
     marts:
       +materialized: table   # Requirement: marts must be materialized as tables
+
+    # MetroEats final project (Milestone 3)
+    # Everything under models/metroeats/ is built in its own dataset,
+    # dbt_dddd0003_metroeats, so it stays separate from the mini project.
+    metroeats:
+      +schema: metroeats
+      staging:
+        +materialized: view    # staging only cleans and casts, so a view is enough
+      intermediate:
+        +materialized: view
+      marts:
+        +materialized: table   # marts are queried directly, so they are stored as tables

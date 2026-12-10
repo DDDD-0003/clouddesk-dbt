@@ -1,0 +1,22 @@
+sources:
+  - name: metroeats
+    description: >
+      Raw MetroEats export loaded from CSV into BigQuery. These are the
+      original fp_ tables from Milestone 1, not the n_ tables I normalized by hand.
+    database: final-project-milestone-1
+    schema: metroeats
+    tables:
+      - name: fp_orders
+        description: >
+          One row per order line. Customer, restaurant and item details are
+          repeated on every line. Tip is order-level but copied onto each line.
+      - name: fp_customers
+        description: One row per customer. Includes loyalty tier and address.
+      - name: fp_restaurants
+        description: >
+          One row per restaurant. Includes commission rate and active status.
+          Rows 41 and 42 are re-entries of restaurants 1 and 2.
+      - name: fp_menu_items
+        description: One row per menu item. Categories are cleanly cased here.
+      - name: fp_drivers
+        description: One row per driver.
