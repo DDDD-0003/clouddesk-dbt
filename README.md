@@ -1,6 +1,6 @@
 # MetroEats Data Warehouse
 
-**ALY6600 Final Project — Mengdi (Doris) Sun**
+**ALY6600 Final Project — Mengdi Sun**
 
 A dimensional data warehouse for MetroEats, a food-delivery platform, built with dbt on BigQuery. The model turns raw order data into a star schema that supports analysis of revenue, items, discounts, tips, cancellations, and commission by customer, restaurant, product, driver, and date.
 
